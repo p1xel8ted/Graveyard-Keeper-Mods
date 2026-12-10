@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-30T16:22:13Z",
-  "generated_by": "update-manifest.yml@090fc93b",
+  "generated_at": "2026-12-10T16:22:27Z",
+  "generated_by": "update-manifest.yml@37fe7d26",
   "game_domain": "graveyardkeeper",
   "mods": [
     {
@@ -58,10 +58,10 @@
       "plugin_guid": "p1xel8ted.gyk.bringoutyerdead",
       "nexus_mod_id": 73,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/73",
-      "latest_version": "0.2.9",
-      "latest_file_id": 1325,
+      "latest_version": "0.3.0",
+      "latest_file_id": 1398,
       "latest_file_name": "Bring Out Yer Dead",
-      "uploaded_unix": 1790928652,
+      "uploaded_unix": 1796891740,
       "status": "ok"
     },
     {
