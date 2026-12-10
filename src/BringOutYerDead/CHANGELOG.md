@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 | 10 December 2026
+
+- The low-carrot warning now shows once when the box runs short, and again after loading a save, not every day
+
 ## 0.2.9 | 2 October 2026
 
 - The low-carrot warning now appears when the box has too few carrots for a delivery, not only when it is empty

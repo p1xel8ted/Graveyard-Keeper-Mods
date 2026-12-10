@@ -8,7 +8,7 @@ public static class Patches
     private static int _carrotCount;
     private static int _deliveryCount;
     private static bool _strikeDone;
-    private static int _carrotWarningDay = -1;
+    private static bool _carrotWarned;
     internal static LogicData Ld;
 
     // The donkey takes this many carrots from the box for each delivery.
@@ -212,21 +212,21 @@ public static class Patches
         if (Plugin.DebugEnabled) Helpers.Log($"[EoD] All 4 delivery flags reset. New day begins at day={MainGame.me.save.day + 1} dow={(MainGame.me.save.day_of_week + 1) % 7}");
     }
 
-    // Loading another save must not carry today's warning across with it.
+    // Loading another save must not carry the last save's warning across with it.
     [HarmonyPostfix]
     [HarmonyPatch(typeof(SaveSlotsMenuGUI), nameof(SaveSlotsMenuGUI.PrepareScene))]
     public static void SaveSlotsMenuGUI_PrepareScene()
     {
-        _carrotWarningDay = -1;
+        _carrotWarned = false;
     }
 
-    // Said once a day at most. The delivery check runs every frame while a slot is waiting.
+    // Said once, then not again until the box has been restocked.
+    // The delivery check runs every frame while a slot is waiting.
     private static void WarnLowCarrots()
     {
-        var today = MainGame.me.save.day;
-        if (_carrotWarningDay == today) return;
+        if (_carrotWarned) return;
 
-        _carrotWarningDay = today;
+        _carrotWarned = true;
         Lang.Reload();
         MainGame.me.player.Say(Lang.Get("CarrotMessage"), null, false, SpeechBubbleGUI.SpeechBubbleType.Think, SmartSpeechEngine.VoiceID.None, true);
     }
@@ -281,6 +281,8 @@ public static class Patches
             return false;
         }
 
+        _carrotWarned = false;
+
         var gameTimeNow = MainGame.game_time;
         var sinceLast = _lastDeliveryGameTime >= 0f ? gameTimeNow - _lastDeliveryGameTime : -1f;
         if (Plugin.DebugEnabled) Helpers.Log($"[Force] Triggering delivery - game_time={gameTimeNow:F4} sinceLast={(sinceLast < 0 ? "n/a" : sinceLast.ToString("F4"))} previousLd={(Ld == null ? "null" : $"active(executing={Ld._executing},started={Ld._started})")}");
@@ -333,11 +335,15 @@ public static class Patches
             {
                 _carrotCount = 0;
             }
-        }
 
-        if (_carrotCount < CarrotsPerDelivery)
-        {
-            WarnLowCarrots();
+            if (_carrotCount < CarrotsPerDelivery)
+            {
+                WarnLowCarrots();
+            }
+            else
+            {
+                _carrotWarned = false;
+            }
         }
 
         if (Plugin.DebugEnabled) Helpers.Log($"[Delivery] session count={_deliveryCount}, carrots left={_carrotCount}, phase={TimeOfDay.me.time_of_day_enum} game_time={MainGame.game_time:F4}");
