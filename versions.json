@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T16:22:27Z",
-  "generated_by": "update-manifest.yml@37fe7d26",
+  "generated_at": "2026-12-14T16:23:41Z",
+  "generated_by": "update-manifest.yml@72574166",
   "game_domain": "graveyardkeeper",
   "mods": [
     {
@@ -308,11 +308,11 @@
       "plugin_guid": "p1xel8ted.gyk.restinpatches",
       "nexus_mod_id": 125,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/125",
-      "latest_version": "0.1.7",
-      "latest_file_id": 1321,
-      "latest_file_name": "Rest In Patches",
-      "uploaded_unix": 1790928510,
-      "status": "ok"
+      "latest_version": "",
+      "latest_file_id": 0,
+      "latest_file_name": "",
+      "uploaded_unix": 0,
+      "status": "error"
     },
     {
       "plugin_guid": "p1xel8ted.gyk.savenow",
