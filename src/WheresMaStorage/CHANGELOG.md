@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.4 | 18 December 2026
+
+- The Organ Modifier now takes the exact organ you select, even when you have matching organs in storage. If the selected organ is no longer available, the selection is cancelled.
+
 ## 2.2.3 | 30 October 2026
 
 - Sin shards now use your stack size setting like other items

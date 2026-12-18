@@ -111,6 +111,74 @@ public static class Patches
             include_bags: false, sortWGOS: false);
     }
 
+    [HarmonyTranspiler]
+    [HarmonyPatch(typeof(OrganEnhancerGUI), nameof(OrganEnhancerGUI.OnResourcePickerClosed))]
+    public static IEnumerable<CodeInstruction> OrganEnhancerGUI_OnResourcePickerClosed(IEnumerable<CodeInstruction> instructions)
+    {
+        var codes = instructions.ToList();
+        var empty = codes.FindIndex(i => i.Calls(AccessTools.Method(typeof(Item), nameof(Item.IsEmpty))));
+        var remove = AccessTools.Method(typeof(MultiInventory), nameof(MultiInventory.RemoveItem),
+            [typeof(Item), typeof(int), typeof(MultiInventory.DestinationType)]);
+        var end = codes.FindIndex(i => i.Calls(remove));
+        if (empty < 0 || end <= empty + 2 || codes[end + 1].opcode != OpCodes.Pop ||
+            (codes[empty + 1].opcode != OpCodes.Brtrue_S && codes[empty + 1].opcode != OpCodes.Brtrue))
+        {
+            throw new InvalidOperationException("Could not locate the organ picker's item removal block.");
+        }
+
+        // Vanilla copies a stack before removal, losing the selected reference, then ignores
+        // RemoveItem's result. Replace both steps and reuse the empty-selection path on failure.
+        var start = empty + 2;
+        var cancelled = codes[empty + 1].operand;
+        codes.RemoveRange(start, end + 2 - start);
+        codes.InsertRange(start, [
+            new CodeInstruction(OpCodes.Ldarg_0),
+            new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(typeof(OrganEnhancerGUI), nameof(OrganEnhancerGUI._multi_inventory))),
+            new CodeInstruction(OpCodes.Ldarga_S, (byte)1),
+            new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Patches), nameof(TryTakeOrgan))),
+            new CodeInstruction(OpCodes.Brfalse, cancelled)
+        ]);
+        return codes;
+    }
+
+    internal static bool TryTakeOrgan(MultiInventory inventories, ref Item item)
+    {
+        foreach (var inventory in inventories.all)
+        {
+            var contents = inventory.data.inventory;
+            if (TryTakeFrom(contents, ref item)) return true;
+            // Bags may be visible in the picker without a separate row in the bench inventory.
+            foreach (var entry in contents)
+            {
+                if (entry.is_bag && TryTakeFrom(entry.inventory, ref item)) return true;
+            }
+        }
+
+        Plugin.Log.LogWarning($"Selected organ '{item.id}' is no longer in the available inventories. Selection cancelled.");
+        item = null;
+        return false;
+    }
+
+    private static bool TryTakeFrom(List<Item> contents, ref Item item)
+    {
+        for (var i = 0; i < contents.Count; i++)
+        {
+            if (!ReferenceEquals(contents[i], item)) continue;
+            if (item.value == 1)
+            {
+                contents.RemoveAt(i);
+            }
+            else
+            {
+                var single = new Item(item) { value = 1 };
+                item.value--;
+                item = single;
+            }
+            return true;
+        }
+        return false;
+    }
+
     [HarmonyPostfix]
     [HarmonyPatch(typeof(WorldMap), nameof(WorldMap.OnAddNewWGO), typeof(WorldGameObject))]
     public static void WorldMap_OnAddNewWGO(WorldGameObject wgo)
