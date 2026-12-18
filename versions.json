@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T04:25:16Z",
-  "generated_by": "update-manifest.yml@938a5250",
+  "generated_at": "2026-12-18T04:20:08Z",
+  "generated_by": "update-manifest.yml@674081b3",
   "game_domain": "graveyardkeeper",
   "mods": [
     {
@@ -378,10 +378,10 @@
       "plugin_guid": "p1xel8ted.gyk.wheresmastorage",
       "nexus_mod_id": 62,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/62",
-      "latest_version": "2.2.3",
-      "latest_file_id": 1376,
+      "latest_version": "2.2.4",
+      "latest_file_id": 1406,
       "latest_file_name": "Where's Ma Storage",
-      "uploaded_unix": 1793339856,
+      "uploaded_unix": 1797552240,
       "status": "ok"
     },
     {
