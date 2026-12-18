@@ -3,6 +3,8 @@
 ## 2.2.4 | 18 December 2026
 
 - The Organ Modifier now takes the exact organ you select, even when you have matching organs in storage. If the selected organ is no longer available, the selection is cancelled.
+- Stacking settings and item tooltips now warn when crafting uses a whole chisel or Pen and Ink instead of durability.
+- Tools, weapons and equipment now warn that joining a stack can raise or lower their durability. Item warnings only appear when the relevant stacking option is enabled.
 
 ## 2.2.3 | 30 October 2026
 

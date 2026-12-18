@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Debug = UnityEngine.Debug;
 
 namespace WheresMaStorage;
@@ -8,6 +9,48 @@ namespace WheresMaStorage;
 [HarmonyAfter("com.oyasumi.infinitestack")]
 public static class Patches
 {
+    // Tooltip.SetData keeps the item's list. Track it without keeping closed inventories
+    // alive, and check the settings each time the cached tooltip is shown.
+    private static readonly ConditionalWeakTable<List<BubbleWidgetData>, ItemDefinition> StackingTooltips = new();
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(ItemDefinition), nameof(ItemDefinition.GetTooltipData))]
+    public static void ItemDefinition_GetTooltipData(ItemDefinition __instance, bool full_detail, List<BubbleWidgetData> __result)
+    {
+        if (!full_detail || __result == null) return;
+        if (__instance.id == "pen:ink_pen" || __instance.id.Contains("chisel") ||
+            (__instance.has_durability && (__instance.is_tool || __instance.IsWeapon() || __instance.IsEquipment())))
+        {
+            StackingTooltips.GetValue(__result, _ => __instance);
+        }
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(TooltipBubbleGUI), nameof(TooltipBubbleGUI.Show), typeof(BubbleWidgetDataContainer), typeof(bool), typeof(Collider2D))]
+    public static void TooltipBubbleGUI_Show(ref BubbleWidgetDataContainer data)
+    {
+        if (data?.data_list == null || !StackingTooltips.TryGetValue(data.data_list, out var item)) return;
+        var warning = GetStackingWarning(item);
+        if (warning == null) return;
+
+        data = data.GetCopy();
+        data.AddData(new BubbleWidgetTextData($"[c][B73B1F]{Lang.Get(warning)}[-][/c]", UITextStyles.TextStyle.TinyDescription));
+    }
+
+    private static string GetStackingWarning(ItemDefinition item)
+    {
+        // The crafting patch checks these switches independently of Modify Stack Size.
+        if (item.id == "pen:ink_pen") return Plugin.EnablePenPaperInkStacking.Value ? "PenStackingWarning" : null;
+        if (item.id.Contains("chisel")) return Plugin.EnableChiselStacking.Value ? "ChiselStackingWarning" : null;
+        if (!Plugin.ModifyStackSize.Value) return null;
+
+        // Swords also count as tools, and several tools also count as equipment.
+        var enabled = item.IsWeapon() ? Plugin.EnableWeaponStacking.Value
+            : item.is_tool ? Plugin.EnableToolStacking.Value
+            : Plugin.EnableEquipmentStacking.Value;
+        return enabled ? "StackDurabilityWarning" : null;
+    }
+
     [HarmonyPostfix]
     [HarmonyPatch(typeof(GameSave), nameof(GameSave.GlobalEventsCheck))]
     public static void GameSave_GlobalEventsCheck()
