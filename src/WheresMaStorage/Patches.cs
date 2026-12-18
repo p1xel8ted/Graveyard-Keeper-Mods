@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Debug = UnityEngine.Debug;
 
 namespace WheresMaStorage;
@@ -8,6 +9,48 @@ namespace WheresMaStorage;
 [HarmonyAfter("com.oyasumi.infinitestack")]
 public static class Patches
 {
+    // Tooltip.SetData keeps the item's list. Track it without keeping closed inventories
+    // alive, and check the settings each time the cached tooltip is shown.
+    private static readonly ConditionalWeakTable<List<BubbleWidgetData>, ItemDefinition> StackingTooltips = new();
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(ItemDefinition), nameof(ItemDefinition.GetTooltipData))]
+    public static void ItemDefinition_GetTooltipData(ItemDefinition __instance, bool full_detail, List<BubbleWidgetData> __result)
+    {
+        if (!full_detail || __result == null) return;
+        if (__instance.id == "pen:ink_pen" || __instance.id.Contains("chisel") ||
+            (__instance.has_durability && (__instance.is_tool || __instance.IsWeapon() || __instance.IsEquipment())))
+        {
+            StackingTooltips.GetValue(__result, _ => __instance);
+        }
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(TooltipBubbleGUI), nameof(TooltipBubbleGUI.Show), typeof(BubbleWidgetDataContainer), typeof(bool), typeof(Collider2D))]
+    public static void TooltipBubbleGUI_Show(ref BubbleWidgetDataContainer data)
+    {
+        if (data?.data_list == null || !StackingTooltips.TryGetValue(data.data_list, out var item)) return;
+        var warning = GetStackingWarning(item);
+        if (warning == null) return;
+
+        data = data.GetCopy();
+        data.AddData(new BubbleWidgetTextData($"[c][B73B1F]{Lang.Get(warning)}[-][/c]", UITextStyles.TextStyle.TinyDescription));
+    }
+
+    private static string GetStackingWarning(ItemDefinition item)
+    {
+        // The crafting patch checks these switches independently of Modify Stack Size.
+        if (item.id == "pen:ink_pen") return Plugin.EnablePenPaperInkStacking.Value ? "PenStackingWarning" : null;
+        if (item.id.Contains("chisel")) return Plugin.EnableChiselStacking.Value ? "ChiselStackingWarning" : null;
+        if (!Plugin.ModifyStackSize.Value) return null;
+
+        // Swords also count as tools, and several tools also count as equipment.
+        var enabled = item.IsWeapon() ? Plugin.EnableWeaponStacking.Value
+            : item.is_tool ? Plugin.EnableToolStacking.Value
+            : Plugin.EnableEquipmentStacking.Value;
+        return enabled ? "StackDurabilityWarning" : null;
+    }
+
     [HarmonyPostfix]
     [HarmonyPatch(typeof(GameSave), nameof(GameSave.GlobalEventsCheck))]
     public static void GameSave_GlobalEventsCheck()
@@ -109,6 +152,74 @@ public static class Patches
         __instance._multi_inventory = MainGame.me.player.GetMultiInventory(exceptions: null, force_world_zone: "",
             player_mi: MultiInventory.PlayerMultiInventory.IncludePlayer, include_toolbelt: false,
             include_bags: false, sortWGOS: false);
+    }
+
+    [HarmonyTranspiler]
+    [HarmonyPatch(typeof(OrganEnhancerGUI), nameof(OrganEnhancerGUI.OnResourcePickerClosed))]
+    public static IEnumerable<CodeInstruction> OrganEnhancerGUI_OnResourcePickerClosed(IEnumerable<CodeInstruction> instructions)
+    {
+        var codes = instructions.ToList();
+        var empty = codes.FindIndex(i => i.Calls(AccessTools.Method(typeof(Item), nameof(Item.IsEmpty))));
+        var remove = AccessTools.Method(typeof(MultiInventory), nameof(MultiInventory.RemoveItem),
+            [typeof(Item), typeof(int), typeof(MultiInventory.DestinationType)]);
+        var end = codes.FindIndex(i => i.Calls(remove));
+        if (empty < 0 || end <= empty + 2 || codes[end + 1].opcode != OpCodes.Pop ||
+            (codes[empty + 1].opcode != OpCodes.Brtrue_S && codes[empty + 1].opcode != OpCodes.Brtrue))
+        {
+            throw new InvalidOperationException("Could not locate the organ picker's item removal block.");
+        }
+
+        // Vanilla copies a stack before removal, losing the selected reference, then ignores
+        // RemoveItem's result. Replace both steps and reuse the empty-selection path on failure.
+        var start = empty + 2;
+        var cancelled = codes[empty + 1].operand;
+        codes.RemoveRange(start, end + 2 - start);
+        codes.InsertRange(start, [
+            new CodeInstruction(OpCodes.Ldarg_0),
+            new CodeInstruction(OpCodes.Ldfld, AccessTools.Field(typeof(OrganEnhancerGUI), nameof(OrganEnhancerGUI._multi_inventory))),
+            new CodeInstruction(OpCodes.Ldarga_S, (byte)1),
+            new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Patches), nameof(TryTakeOrgan))),
+            new CodeInstruction(OpCodes.Brfalse, cancelled)
+        ]);
+        return codes;
+    }
+
+    internal static bool TryTakeOrgan(MultiInventory inventories, ref Item item)
+    {
+        foreach (var inventory in inventories.all)
+        {
+            var contents = inventory.data.inventory;
+            if (TryTakeFrom(contents, ref item)) return true;
+            // Bags may be visible in the picker without a separate row in the bench inventory.
+            foreach (var entry in contents)
+            {
+                if (entry.is_bag && TryTakeFrom(entry.inventory, ref item)) return true;
+            }
+        }
+
+        Plugin.Log.LogWarning($"Selected organ '{item.id}' is no longer in the available inventories. Selection cancelled.");
+        item = null;
+        return false;
+    }
+
+    private static bool TryTakeFrom(List<Item> contents, ref Item item)
+    {
+        for (var i = 0; i < contents.Count; i++)
+        {
+            if (!ReferenceEquals(contents[i], item)) continue;
+            if (item.value == 1)
+            {
+                contents.RemoveAt(i);
+            }
+            else
+            {
+                var single = new Item(item) { value = 1 };
+                item.value--;
+                item = single;
+            }
+            return true;
+        }
+        return false;
     }
 
     [HarmonyPostfix]
