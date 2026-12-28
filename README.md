@@ -103,4 +103,6 @@ The notice reads from a manifest file that refreshes every 12 hours, and the gam
 
 Licensed under the **GNU General Public License v3.0** - see [LICENSE](LICENSE) for the full text. In short: you're free to use, study, modify, and redistribute the source under the same licence; any distributed fork must also be GPL v3.
 
+Thanks to [AcTePuKc](https://github.com/AcTePuKc) for translating 39 mods and GYK Configuration Manager into Bulgarian ([#1](https://github.com/p1xel8ted/Graveyard-Keeper-Mods/pull/1)).
+
 Individual mods credit their original authors on the Nexus page where the mod was based on a prior work (Max Buttons Redux, Rest In Patches, and others - see each Nexus page's Credits section).
