@@ -21,7 +21,7 @@
   "cfg.gerry_charges.desc": "Всяко телепортиране, освен до началните места, струва пари. При изключване всички телепортирания са безплатни.",
   "cfg.enable_previous_page_choices.name": "Връщане към предишната страница",
   "cfg.enable_previous_page_choices.desc": "Показва опция за връщане към предишната страница в менюто за телепортиране.",
-  "cfg.previous_page_choice_at_top.name": "Връщане в началото на списъка",
+  "cfg.previous_page_choice_at_top.name": "„Предишна страница“ най-горе в списъка",
   "cfg.previous_page_choice_at_top.desc": "Поставя опцията за връщане към предишната страница най-горе, вместо най-долу в списъка.",
   "cfg.teleport_menu_keybind.name": "Клавиш за менюто за телепортиране",
   "cfg.teleport_menu_keybind.desc": "Клавишна комбинация за отваряне на менюто за телепортиране.",
