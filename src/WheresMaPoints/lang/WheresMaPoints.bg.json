@@ -1,0 +1,14 @@
+{
+  "cfg.section.user_interface": "Потребителски интерфейс",
+  "cfg.section.visual_feedback": "Визуална обратна връзка",
+  "cfg.section.audio_feedback": "Звукова обратна връзка",
+  "cfg.section.updates": "Обновявания",
+  "cfg.always_show_xp_bar.name": "Постоянно показване на лентата с опит",
+  "cfg.always_show_xp_bar.desc": "Показва лентата с опит постоянно, дори когато не се получава опит.",
+  "cfg.show_point_gain_above_keeper.name": "Получени точки над гробаря",
+  "cfg.show_point_gain_above_keeper.desc": "Показва получените точки над главата на гробаря.",
+  "cfg.still_play_collect_audio.name": "Звук при събиране",
+  "cfg.still_play_collect_audio.desc": "Продължава да възпроизвежда звука за събиране, когато получените точки се показват над главата на гробаря.",
+  "cfg.check_for_updates.name": "Проверка за обновявания",
+  "cfg.check_for_updates.desc": "Показва известие в главното меню, когато в NexusMods има по-нова версия на мода. Кликнете върху известието, за да отворите страницата му."
+}

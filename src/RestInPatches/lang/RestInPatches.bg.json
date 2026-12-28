@@ -1,0 +1,22 @@
+{
+  "Conflict.PlayerJudderFix.Feature": "Изглаждане на движението",
+  "Conflict.PlayerJudderFix.Note": "Rest In Patches вече изглажда движението на персонажа. Player Judder Fix е излишен, когато и двата мода са инсталирани.",
+  "Conflict.FootprintPerformance.Feature": "Поведение на следите от стъпки",
+  "Conflict.FootprintPerformance.Note": "Rest In Patches вече включва поправки на следите от стъпки. Footprint Performance е излишен, когато и двата мода са инсталирани.",
+  "cfg.section.application": "Приложение",
+  "cfg.section.movement": "Движение",
+  "cfg.section.footprints": "Следи от стъпки",
+  "cfg.section.updates": "Обновявания",
+  "cfg.keep_running_in_background.name": "Работа във фонов режим",
+  "cfg.keep_running_in_background.desc": "Играта продължава да работи, когато прозорецът ѝ не е на фокус.",
+  "cfg.mute_when_unfocused.name": "Заглушаване извън фокус",
+  "cfg.mute_when_unfocused.desc": "Заглушава всички звуци, когато прозорецът на играта не е на фокус.",
+  "cfg.smooth_player_movement.name": "Плавно движение на персонажа",
+  "cfg.smooth_player_movement.desc": "Изглажда движението чрез физична интерполация, за да не е ограничено до пикселната решетка. Изключете, за да възстановите оригиналното движение, например ако персонажът трудно застава на местата за взаимодействие.",
+  "cfg.max_footprints.name": "Максимален брой следи",
+  "cfg.max_footprints.desc": "Максималният брой следи от стъпки, преди най-старите да бъдат премахнати. Задайте 0, за да изключите ограничението.",
+  "cfg.footprint_fade_seconds.name": "Време за избледняване на следите",
+  "cfg.footprint_fade_seconds.desc": "Време в секунди, за което видимите следи избледняват при премахване поради ограничението. Задайте 0 за незабавно изчезване. Не променя нормалната продължителност на следите. Промените важат за следите, премахнати след това.",
+  "cfg.check_for_updates.name": "Проверка за обновявания",
+  "cfg.check_for_updates.desc": "Показва известие в главното меню, когато в NexusMods има по-нова версия на мода. Кликнете върху известието, за да отворите страницата му."
+}
