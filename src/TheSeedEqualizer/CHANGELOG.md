@@ -5,6 +5,9 @@
 - New Add Waste To Refugee Gardens option, so crop waste can be set separately for zombie and refugee gardens. It starts with your current zombie garden waste setting.
 - Zombie garden settings no longer affect refugee gardens. Turning off Modify Refugee Gardens now gives vanilla seed yields there.
 - Refugee gardens no longer get the seed bonus twice, so they give fewer surplus seeds than before. You still get back at least what you planted.
+- Fertilizer and the Farmer perk now count towards the seeds from your own garden beds again. Better fertilizer gives more seeds, on top of getting back at least what you planted.
+- The extra higher quality seeds from silver and gold fertilizer are back to the normal game amount. They were being boosted as well.
+- Player Gardens Break Even now returns exactly what you planted when silver or gold fertilizer is used. It no longer gives the extra higher quality seeds.
 
 ## 1.4.0 | 2 October 2026
 

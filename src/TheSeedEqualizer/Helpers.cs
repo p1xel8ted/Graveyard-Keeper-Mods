@@ -7,12 +7,14 @@ public static class Helpers
         public readonly Item Item;
         public readonly SmartExpression OrigMin;
         public readonly SmartExpression OrigMax;
+        public readonly SmartExpression OrigChance;
 
         public ItemSnapshot(Item item)
         {
             Item = item;
             OrigMin = item.min_value;
             OrigMax = item.max_value;
+            OrigChance = item.self_chance;
         }
     }
 
@@ -73,6 +75,21 @@ public static class Helpers
 
         foreach (var output in seedOutputs)
         {
+            // Silver and gold fertilizer add a separate drop of better seeds. Leave it as the game has it,
+            // or turn it off when the player wants exactly what they planted.
+            if (output.self_chance?._expression?.Contains("grow_qual") == true)
+            {
+                if (breakEven)
+                {
+                    output.self_chance = SmartExpression.ParseExpression("0");
+                }
+                if (Plugin.DebugEnabled)
+                {
+                    Log($"[ModifyOutput/Obj] '{output.id}' is the fertilizer upgrade drop - {(breakEven ? "turned off for break even" : "left as is")}");
+                }
+                continue;
+            }
+
             string craft;
             if (output.id.EndsWith(":3"))
             {
@@ -122,25 +139,23 @@ public static class Helpers
             {
                 Log($"[ModifyOutput/Obj] '{output.id}' before - min='{output.min_value?._expression}', max='{output.max_value?._expression}'");
             }
-            output.min_value = SmartExpression.ParseExpression(minValue.ToString(CultureInfo.InvariantCulture));
-
-            var maxBefore = ReadMaxBefore(output.max_value, minValue, output.id);
-            float boost;
+            var planted = minValue.ToString(CultureInfo.InvariantCulture);
             if (breakEven)
             {
-                boost = minValue;
+                output.min_value = SmartExpression.ParseExpression(planted);
+                output.max_value = SmartExpression.ParseExpression(planted);
             }
             else
             {
-                var normalBoost = maxBefore + 2;
-                var extraBoost = maxBefore + 4;
-                boost = Plugin.BoostPotentialSeedOutput.Value ? extraBoost : normalBoost;
+                // Build on the game's own formulas so fertilizer and the Farmer perk still count.
+                var bonus = Plugin.BoostPotentialSeedOutput.Value ? 4 : 2;
+                output.min_value = SmartExpression.ParseExpression($"Max({planted}, {output.min_value._expression})");
+                output.max_value = SmartExpression.ParseExpression($"({output.max_value._expression})+{bonus}");
             }
-            output.max_value = SmartExpression.ParseExpression(boost.ToString(CultureInfo.InvariantCulture));
 
             if (Plugin.DebugEnabled)
             {
-                Log($"[ModifyOutput/Obj] '{output.id}' max_value {maxBefore} → {boost} (breakEven={breakEven}, boostPotential={Plugin.BoostPotentialSeedOutput.Value})");
+                Log($"[ModifyOutput/Obj] '{output.id}' after - min='{output.min_value._expression}', max='{output.max_value._expression}' (breakEven={breakEven}, boostPotential={Plugin.BoostPotentialSeedOutput.Value})");
             }
         }
     }
@@ -222,6 +237,7 @@ public static class Helpers
         {
             snap.Item.min_value = snap.OrigMin;
             snap.Item.max_value = snap.OrigMax;
+            snap.Item.self_chance = snap.OrigChance;
         }
         foreach (var (def, addedWaste) in _addedWasteSnapshots)
         {
