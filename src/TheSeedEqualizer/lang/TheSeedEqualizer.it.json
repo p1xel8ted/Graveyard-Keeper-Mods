@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "Acceso: i raccolti zombie lasciano anche 3-5 scarti agricoli, altrimenti rari. Spento: solo la resa normale.",
   "cfg.add_waste_to_zombie_vineyards.name": "Aggiungi scarti ai vigneti zombie",
   "cfg.add_waste_to_zombie_vineyards.desc": "Acceso: i vigneti zombie lasciano 3-5 scarti agricoli per raccolto. Spento: solo la resa normale.",
+  "cfg.add_waste_to_refugee_gardens.name": "Aggiungi scarti agli orti dei rifugiati",
+  "cfg.add_waste_to_refugee_gardens.desc": "Acceso: gli orti dei rifugiati lasciano 3-5 scarti agricoli per raccolto. Spento: solo la resa normale.",
   "cfg.boost_potential_seed_output.name": "Aumenta resa massima dei semi",
   "cfg.boost_potential_seed_output.desc": "Acceso: alza il limite superiore di ogni tiro semi modificato di +2 (max casuale +4 invece di +2). Spento: mantiene il bonus più piccolo +2.",
   "cfg.boost_grow_speed_when_raining.name": "Accelera crescita sotto la pioggia",

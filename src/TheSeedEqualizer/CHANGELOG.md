@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 | 30 December 2026
+
+- New Add Waste To Refugee Gardens option, so crop waste can be set separately for zombie and refugee gardens. It starts with your current zombie garden waste setting.
+- Zombie garden settings no longer affect refugee gardens. Turning off Modify Refugee Gardens now gives vanilla seed yields there.
+- Refugee gardens no longer get the seed bonus twice, so they give fewer surplus seeds than before. You still get back at least what you planted.
+
 ## 1.4.0 | 2 October 2026
 
 - Modify Player Gardens is now on by default for new installs

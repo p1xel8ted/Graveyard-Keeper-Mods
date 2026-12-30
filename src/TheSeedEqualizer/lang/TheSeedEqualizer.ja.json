@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "オン: ゾンビの収穫で 3-5 個の作物廃棄物も入手できます（通常は入手しにくい）。オフ: 通常の収穫のみ。",
   "cfg.add_waste_to_zombie_vineyards.name": "ゾンビのぶどう畑に廃棄物を追加",
   "cfg.add_waste_to_zombie_vineyards.desc": "オン: ゾンビのぶどう畑は 1 回の収穫ごとに 3-5 個の作物廃棄物も落とします。オフ: 通常の収穫のみ。",
+  "cfg.add_waste_to_refugee_gardens.name": "難民の畑に廃棄物を追加",
+  "cfg.add_waste_to_refugee_gardens.desc": "オン: 難民の畑は 1 回の収穫ごとに 3-5 個の作物廃棄物も落とします。オフ: 通常の収穫のみ。",
   "cfg.boost_potential_seed_output.name": "種の最大産出を底上げ",
   "cfg.boost_potential_seed_output.desc": "オン: 改変済みの畑すべてで種の上限を +2 引き上げます（ランダム最大が +2 → +4）。オフ: 小さい +2 ボーナスのまま。",
   "cfg.boost_grow_speed_when_raining.name": "雨天時に成長速度をアップ",

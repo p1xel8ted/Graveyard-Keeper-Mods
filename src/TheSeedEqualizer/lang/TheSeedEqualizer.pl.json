@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "Włączone: zbiory zombie dają też 3-5 odpadków, normalnie trudnych do zdobycia. Wyłączone: tylko zwykłe zbiory.",
   "cfg.add_waste_to_zombie_vineyards.name": "Dodaj odpady do winnic zombie",
   "cfg.add_waste_to_zombie_vineyards.desc": "Włączone: winnice zombie zrzucają 3-5 odpadków na zbiór. Wyłączone: tylko zwykłe zbiory.",
+  "cfg.add_waste_to_refugee_gardens.name": "Dodaj odpady do ogrodów uchodźców",
+  "cfg.add_waste_to_refugee_gardens.desc": "Włączone: ogrody uchodźców zrzucają 3-5 odpadków na zbiór. Wyłączone: tylko zwykłe zbiory.",
   "cfg.boost_potential_seed_output.name": "Zwiększ górną granicę nasion",
   "cfg.boost_potential_seed_output.desc": "Włączone: podnosi górną granicę losowania nasion w każdym zmodyfikowanym ogrodzie o +2 (max losowy +4 zamiast +2). Wyłączone: mniejszy bonus +2.",
   "cfg.boost_grow_speed_when_raining.name": "Przyspiesz wzrost podczas deszczu",

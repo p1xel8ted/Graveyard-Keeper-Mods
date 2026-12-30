@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "켜기: 좀비 정원 수확 시 구하기 힘든 작물 폐기물 3~5개가 추가로 나옵니다. 끄기: 좀비 정원에서 일반 수확물만 나옵니다.",
   "cfg.add_waste_to_zombie_vineyards.name": "좀비 포도밭에 작물 폐기물 추가",
   "cfg.add_waste_to_zombie_vineyards.desc": "켜기: 좀비 포도밭 수확 시 수확당 작물 폐기물 3~5개가 추가로 나옵니다. 끄기: 좀비 포도밭에서 일반 수확물만 나옵니다.",
+  "cfg.add_waste_to_refugee_gardens.name": "난민 정원에 작물 폐기물 추가",
+  "cfg.add_waste_to_refugee_gardens.desc": "켜기: 난민 정원 수확 시 수확당 작물 폐기물 3~5개가 추가로 나옵니다. 끄기: 난민 정원에서 일반 수확물만 나옵니다.",
   "cfg.boost_potential_seed_output.name": "잠재적 씨앗 생산량 증폭",
   "cfg.boost_potential_seed_output.desc": "켜기: 모든 수정된 정원의 씨앗 생산 확률의 상한선을 2만큼 추가로 높입니다(무작위 최댓값이 +2가 아닌 +4가 됨). 끄기: 기존의 +2 보너스를 유지합니다.",
   "cfg.boost_grow_speed_when_raining.name": "비 올 때 성장 속도 향상",

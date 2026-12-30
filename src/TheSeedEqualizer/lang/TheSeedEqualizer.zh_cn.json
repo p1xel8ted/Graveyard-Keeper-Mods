@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "开启：僵尸菜地收获时还会掉落 3-5 件作物废料（平时较稀缺）。关闭：仅原本产物。",
   "cfg.add_waste_to_zombie_vineyards.name": "为僵尸葡萄园追加废料",
   "cfg.add_waste_to_zombie_vineyards.desc": "开启：僵尸葡萄园每次收获还会掉落 3-5 件作物废料。关闭：仅原本产物。",
+  "cfg.add_waste_to_refugee_gardens.name": "为难民花园追加废料",
+  "cfg.add_waste_to_refugee_gardens.desc": "开启：难民花园每次收获还会掉落 3-5 件作物废料。关闭：仅原本产物。",
   "cfg.boost_potential_seed_output.name": "提升种子上限产出",
   "cfg.boost_potential_seed_output.desc": "开启：将每个被调整花园种子随机范围的上限再提高 2（随机最大值从 +2 提升至 +4）。关闭：保持较小的 +2 奖励。",
   "cfg.boost_grow_speed_when_raining.name": "下雨时加速生长",

@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "Ligado: as colheitas dos zumbis também derrubam 3-5 resíduos de cultivo, normalmente difíceis de obter. Desligado: somente o rendimento normal.",
   "cfg.add_waste_to_zombie_vineyards.name": "Adicionar resíduos aos vinhedos zumbis",
   "cfg.add_waste_to_zombie_vineyards.desc": "Ligado: os vinhedos zumbis também derrubam 3-5 resíduos por colheita. Desligado: somente o rendimento normal.",
+  "cfg.add_waste_to_refugee_gardens.name": "Adicionar resíduos às hortas dos refugiados",
+  "cfg.add_waste_to_refugee_gardens.desc": "Ligado: as hortas dos refugiados também derrubam 3-5 resíduos por colheita. Desligado: somente o rendimento normal.",
   "cfg.boost_potential_seed_output.name": "Aumentar saída máxima de sementes",
   "cfg.boost_potential_seed_output.desc": "Ligado: aumenta o teto do sorteio de sementes de toda horta modificada em +2 (máx aleatório +4 em vez de +2). Desligado: mantém o bônus menor de +2.",
   "cfg.boost_grow_speed_when_raining.name": "Acelerar crescimento na chuva",

@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "On: zombie garden harvests also drop 3-5 crop waste, which is otherwise hard to come by. Off: zombie gardens drop only their normal output.",
   "cfg.add_waste_to_zombie_vineyards.name": "Add Waste To Zombie Vineyards",
   "cfg.add_waste_to_zombie_vineyards.desc": "On: zombie vineyards also drop 3-5 crop waste per harvest. Off: zombie vineyards drop only their normal output.",
+  "cfg.add_waste_to_refugee_gardens.name": "Add Waste To Refugee Gardens",
+  "cfg.add_waste_to_refugee_gardens.desc": "On: refugee gardens also drop 3-5 crop waste per harvest. Off: refugee gardens drop only their normal output.",
   "cfg.boost_potential_seed_output.name": "Boost Potential Seed Output",
   "cfg.boost_potential_seed_output.desc": "On: lifts the upper end of every modified garden seed roll by an extra 2 (so the random max is +4 instead of +2). Off: keeps the smaller +2 bonus.",
   "cfg.boost_grow_speed_when_raining.name": "Boost Grow Speed When Raining",

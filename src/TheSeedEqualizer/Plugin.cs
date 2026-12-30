@@ -24,6 +24,7 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> ModifyRefugeeGardens { get; private set; }
     internal static ConfigEntry<bool> AddWasteToZombieGardens { get; private set; }
     internal static ConfigEntry<bool> AddWasteToZombieVineyards { get; private set; }
+    internal static ConfigEntry<bool> AddWasteToRefugeeGardens { get; private set; }
     internal static ConfigEntry<bool> BreakEvenPlayerGardens { get; private set; }
     internal static ConfigEntry<bool> BreakEvenZombieGardens { get; private set; }
     internal static ConfigEntry<bool> BreakEvenZombieVineyards { get; private set; }
@@ -51,6 +52,7 @@ public class Plugin : BaseUnityPlugin
         ModifyRefugeeGardens.SettingChanged      += OnSeedSettingChanged;
         AddWasteToZombieGardens.SettingChanged   += OnSeedSettingChanged;
         AddWasteToZombieVineyards.SettingChanged += OnSeedSettingChanged;
+        AddWasteToRefugeeGardens.SettingChanged  += OnSeedSettingChanged;
         BreakEvenPlayerGardens.SettingChanged    += OnSeedSettingChanged;
         BreakEvenZombieGardens.SettingChanged    += OnSeedSettingChanged;
         BreakEvenZombieVineyards.SettingChanged  += OnSeedSettingChanged;
@@ -79,6 +81,8 @@ public class Plugin : BaseUnityPlugin
 
         AddWasteToZombieGardens = LocalizedConfig.Bind(Config, WasteSection, "Add Waste To Zombie Gardens", true, "add_waste_to_zombie_gardens", order: 100);
         AddWasteToZombieVineyards = LocalizedConfig.Bind(Config, WasteSection, "Add Waste To Zombie Vineyards", true, "add_waste_to_zombie_vineyards", order: 99);
+        // The zombie garden setting used to cover refugee beds too, so start with whatever the player chose there.
+        AddWasteToRefugeeGardens = LocalizedConfig.Bind(Config, WasteSection, "Add Waste To Refugee Gardens", AddWasteToZombieGardens.Value, "add_waste_to_refugee_gardens", order: 98);
 
         BoostPotentialSeedOutput = LocalizedConfig.Bind(Config, AllGardensSection, "Boost Potential Seed Output", true, "boost_potential_seed_output", order: 100);
         BoostGrowSpeedWhenRaining = LocalizedConfig.Bind(Config, AllGardensSection, "Boost Grow Speed When Raining", true, "boost_grow_speed_when_raining", order: 99);

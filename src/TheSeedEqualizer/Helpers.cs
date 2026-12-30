@@ -283,7 +283,7 @@ public static class Helpers
 
         if (Plugin.DebugEnabled)
         {
-            Log($"[Apply] config snapshot - playerGardens={Plugin.ModifyPlayerGardens.Value}, zombieGardens={Plugin.ModifyZombieGardens.Value}, zombieVineyards={Plugin.ModifyZombieVineyards.Value}, refugeeGardens={Plugin.ModifyRefugeeGardens.Value}, wasteToZGardens={Plugin.AddWasteToZombieGardens.Value}, wasteToZVineyards={Plugin.AddWasteToZombieVineyards.Value}, breakEven(player/zGarden/zVineyard/refugee)={Plugin.BreakEvenPlayerGardens.Value}/{Plugin.BreakEvenZombieGardens.Value}/{Plugin.BreakEvenZombieVineyards.Value}/{Plugin.BreakEvenRefugeeGardens.Value}, boostSeed={Plugin.BoostPotentialSeedOutput.Value}, rainGrowth={Plugin.BoostGrowSpeedWhenRaining.Value}");
+            Log($"[Apply] config snapshot - playerGardens={Plugin.ModifyPlayerGardens.Value}, zombieGardens={Plugin.ModifyZombieGardens.Value}, zombieVineyards={Plugin.ModifyZombieVineyards.Value}, refugeeGardens={Plugin.ModifyRefugeeGardens.Value}, wasteToZGardens={Plugin.AddWasteToZombieGardens.Value}, wasteToZVineyards={Plugin.AddWasteToZombieVineyards.Value}, wasteToRefugee={Plugin.AddWasteToRefugeeGardens.Value}, breakEven(player/zGarden/zVineyard/refugee)={Plugin.BreakEvenPlayerGardens.Value}/{Plugin.BreakEvenZombieGardens.Value}/{Plugin.BreakEvenZombieVineyards.Value}/{Plugin.BreakEvenRefugeeGardens.Value}, boostSeed={Plugin.BoostPotentialSeedOutput.Value}, rainGrowth={Plugin.BoostGrowSpeedWhenRaining.Value}");
         }
 
         var playerGardenCandidates = GameBalance.me.objs_data
@@ -341,7 +341,12 @@ public static class Helpers
 
         foreach (var craft in craftCandidates)
         {
-            if (craft.id.Contains("grow_desk_planting") && Plugin.ModifyZombieGardens.Value)
+            // Refugee planting crafts also have "grow_desk_planting" in their id.
+            var isRefugeeGarden = craft.id.StartsWith("refugee_garden");
+            var isGardenBed = craft.id.Contains("grow_desk_planting");
+            var addGardenWaste = isGardenBed && (isRefugeeGarden ? Plugin.AddWasteToRefugeeGardens.Value : Plugin.AddWasteToZombieGardens.Value);
+
+            if (isGardenBed && !isRefugeeGarden && Plugin.ModifyZombieGardens.Value)
             {
                 if (Plugin.DebugEnabled)
                 {
@@ -361,7 +366,7 @@ public static class Helpers
                 vineyardModified++;
             }
 
-            if (craft.id.StartsWith("refugee_garden") && Plugin.ModifyRefugeeGardens.Value)
+            if (isRefugeeGarden && Plugin.ModifyRefugeeGardens.Value)
             {
                 if (Plugin.DebugEnabled)
                 {
@@ -395,7 +400,7 @@ public static class Helpers
                 }
             }
 
-            if (craft.id.Contains("grow_desk_planting") && Plugin.AddWasteToZombieGardens.Value && !craft.output.Exists(a => a.id == "crop_waste"))
+            if (addGardenWaste && !craft.output.Exists(a => a.id == "crop_waste"))
             {
                 if (Plugin.DebugEnabled)
                 {
@@ -411,7 +416,7 @@ public static class Helpers
                 _addedWasteSnapshots.Add((craft, item));
                 wasteGardenAdded++;
             }
-            else if (craft.id.Contains("grow_desk_planting") && Plugin.AddWasteToZombieGardens.Value)
+            else if (addGardenWaste)
             {
                 if (Plugin.DebugEnabled)
                 {

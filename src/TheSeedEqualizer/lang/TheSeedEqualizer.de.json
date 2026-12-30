@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "An: Zombie-Ernten lassen zusätzlich 3-5 Erntereste fallen, die sonst schwer zu bekommen sind. Aus: nur die übliche Ausbeute.",
   "cfg.add_waste_to_zombie_vineyards.name": "Abfall in Zombie-Weinbergen hinzufügen",
   "cfg.add_waste_to_zombie_vineyards.desc": "An: Zombie-Weinberge lassen je Ernte zusätzlich 3-5 Erntereste fallen. Aus: nur die übliche Ausbeute.",
+  "cfg.add_waste_to_refugee_gardens.name": "Abfall in Flüchtlings-Gärten hinzufügen",
+  "cfg.add_waste_to_refugee_gardens.desc": "An: Flüchtlings-Gärten lassen je Ernte zusätzlich 3-5 Erntereste fallen. Aus: nur die übliche Ausbeute.",
   "cfg.boost_potential_seed_output.name": "Maximalen Saatgut-Bonus erhöhen",
   "cfg.boost_potential_seed_output.desc": "An: hebt die Obergrenze jeder angepassten Garten-Auslosung um +2 an (Max-Bonus +4 statt +2). Aus: behält den kleineren +2-Bonus.",
   "cfg.boost_grow_speed_when_raining.name": "Wachstumstempo bei Regen erhöhen",

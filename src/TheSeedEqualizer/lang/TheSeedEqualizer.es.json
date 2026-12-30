@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "Activado: las cosechas zombi también sueltan 3-5 residuos vegetales, difíciles de conseguir de otra forma. Desactivado: solo la producción normal.",
   "cfg.add_waste_to_zombie_vineyards.name": "Añadir residuos en viñedos zombi",
   "cfg.add_waste_to_zombie_vineyards.desc": "Activado: los viñedos zombi sueltan también 3-5 residuos vegetales por cosecha. Desactivado: solo la producción normal.",
+  "cfg.add_waste_to_refugee_gardens.name": "Añadir residuos en huertos de refugiados",
+  "cfg.add_waste_to_refugee_gardens.desc": "Activado: los huertos de refugiados sueltan también 3-5 residuos vegetales por cosecha. Desactivado: solo la producción normal.",
   "cfg.boost_potential_seed_output.name": "Aumentar máximo de semillas",
   "cfg.boost_potential_seed_output.desc": "Activado: aumenta en +2 el extremo superior de cada huerto modificado (máx aleatorio +4 en vez de +2). Desactivado: bonificación pequeña de +2.",
   "cfg.boost_grow_speed_when_raining.name": "Acelerar crecimiento bajo la lluvia",

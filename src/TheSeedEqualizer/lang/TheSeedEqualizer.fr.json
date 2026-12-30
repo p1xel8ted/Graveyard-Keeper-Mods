@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "Activé : les récoltes zombies lâchent aussi 3-5 déchets de culture, sinon difficiles à obtenir. Désactivé : production normale seule.",
   "cfg.add_waste_to_zombie_vineyards.name": "Ajouter des déchets aux vignobles zombies",
   "cfg.add_waste_to_zombie_vineyards.desc": "Activé : les vignobles zombies lâchent aussi 3-5 déchets de culture par récolte. Désactivé : production normale seule.",
+  "cfg.add_waste_to_refugee_gardens.name": "Ajouter des déchets aux jardins des réfugiés",
+  "cfg.add_waste_to_refugee_gardens.desc": "Activé : les jardins des réfugiés lâchent aussi 3-5 déchets de culture par récolte. Désactivé : production normale seule.",
   "cfg.boost_potential_seed_output.name": "Augmenter le rendement maximum de graines",
   "cfg.boost_potential_seed_output.desc": "Activé : augmente la borne haute de chaque tirage de graines modifié de +2 (max aléatoire +4 au lieu de +2). Désactivé : conserve le bonus +2 plus petit.",
   "cfg.boost_grow_speed_when_raining.name": "Accélérer la pousse sous la pluie",

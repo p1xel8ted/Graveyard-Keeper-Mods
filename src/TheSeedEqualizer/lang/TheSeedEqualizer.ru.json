@@ -30,6 +30,8 @@
   "cfg.add_waste_to_zombie_gardens.desc": "Вкл: при сборе зомби-урожая выпадает ещё 3-5 единиц отходов, иначе труднодоступных. Выкл: только обычный выход.",
   "cfg.add_waste_to_zombie_vineyards.name": "Добавлять отходы в виноградники зомби",
   "cfg.add_waste_to_zombie_vineyards.desc": "Вкл: виноградники зомби сбрасывают ещё 3-5 отходов за сбор. Выкл: только обычный выход.",
+  "cfg.add_waste_to_refugee_gardens.name": "Добавлять отходы в сады беженцев",
+  "cfg.add_waste_to_refugee_gardens.desc": "Вкл: сады беженцев сбрасывают ещё 3-5 отходов за сбор. Выкл: только обычный выход.",
   "cfg.boost_potential_seed_output.name": "Увеличить верхний выход семян",
   "cfg.boost_potential_seed_output.desc": "Вкл: повышает верхний предел разброса семян в каждом модифицированном саду на +2 (макс +4 вместо +2). Выкл: остаётся меньший бонус +2.",
   "cfg.boost_grow_speed_when_raining.name": "Ускорение роста под дождём",
