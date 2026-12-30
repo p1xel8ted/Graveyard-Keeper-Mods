@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T04:20:08Z",
-  "generated_by": "update-manifest.yml@674081b3",
+  "generated_at": "2026-12-30T04:21:27Z",
+  "generated_by": "update-manifest.yml@396bc10e",
   "game_domain": "graveyardkeeper",
   "mods": [
     {
@@ -18,11 +18,11 @@
       "plugin_guid": "p1xel8ted.gyk.alchemyresearchredux",
       "nexus_mod_id": 90,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/90",
-      "latest_version": "0.1.9",
-      "latest_file_id": 1324,
-      "latest_file_name": "Alchemy Research Redux",
-      "uploaded_unix": 1790928618,
-      "status": "ok"
+      "latest_version": "",
+      "latest_file_id": 0,
+      "latest_file_name": "",
+      "uploaded_unix": 0,
+      "status": "error"
     },
     {
       "plugin_guid": "p1xel8ted.gyk.appletreesenhanced",
@@ -48,21 +48,21 @@
       "plugin_guid": "p1xel8ted.gyk.beammeupgerryrewrite",
       "nexus_mod_id": 61,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/61",
-      "latest_version": "3.1.9",
-      "latest_file_id": 1248,
-      "latest_file_name": "Beam Me Up Gerry",
-      "uploaded_unix": 1784333392,
-      "status": "ok"
+      "latest_version": "",
+      "latest_file_id": 0,
+      "latest_file_name": "",
+      "uploaded_unix": 0,
+      "status": "error"
     },
     {
       "plugin_guid": "p1xel8ted.gyk.bringoutyerdead",
       "nexus_mod_id": 73,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/73",
-      "latest_version": "0.3.0",
-      "latest_file_id": 1398,
-      "latest_file_name": "Bring Out Yer Dead",
-      "uploaded_unix": 1796891740,
-      "status": "ok"
+      "latest_version": "",
+      "latest_file_id": 0,
+      "latest_file_name": "",
+      "uploaded_unix": 0,
+      "status": "error"
     },
     {
       "plugin_guid": "p1xel8ted.gyk.deadgiveaway",
@@ -338,21 +338,21 @@
       "plugin_guid": "p1xel8ted.gyk.theseedequalizer",
       "nexus_mod_id": 58,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/58",
-      "latest_version": "1.4.0",
-      "latest_file_id": 1326,
+      "latest_version": "1.4.2",
+      "latest_file_id": 1454,
       "latest_file_name": "The Seed Equalizer",
-      "uploaded_unix": 1790928820,
+      "uploaded_unix": 1798601940,
       "status": "ok"
     },
     {
       "plugin_guid": "p1xel8ted.gyk.thoughtfulreminders",
       "nexus_mod_id": 52,
       "nexus_url": "https://www.nexusmods.com/graveyardkeeper/mods/52",
-      "latest_version": "2.3.1",
-      "latest_file_id": 1322,
-      "latest_file_name": "Thoughtful Reminders",
-      "uploaded_unix": 1790928545,
-      "status": "ok"
+      "latest_version": "",
+      "latest_file_id": 0,
+      "latest_file_name": "",
+      "uploaded_unix": 0,
+      "status": "error"
     },
     {
       "plugin_guid": "p1xel8ted.gyk.treesnomore",
