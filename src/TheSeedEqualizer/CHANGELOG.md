@@ -1,13 +1,17 @@
 # Changelog
 
+## 1.4.2 | 30 December 2026
+
+- New Custom Seed Return option for your own garden beds. Set the percentage of seeds you get back with no fertilizer, peat, Quality Fertilizer I and Quality Fertilizer II, from 0 to 300. Off by default.
+- Fertilizer and the Farmer perk now count towards the seeds from your own garden beds again. Better fertilizer gives more seeds, on top of getting back at least what you planted.
+- The extra higher quality seeds from quality fertilizer are back to the normal game amount. They were being boosted as well.
+- Player Gardens Break Even now returns exactly what you planted when quality fertilizer is used. It no longer gives the extra higher quality seeds.
+
 ## 1.4.1 | 30 December 2026
 
 - New Add Waste To Refugee Gardens option, so crop waste can be set separately for zombie and refugee gardens. It starts with your current zombie garden waste setting.
 - Zombie garden settings no longer affect refugee gardens. Turning off Modify Refugee Gardens now gives vanilla seed yields there.
 - Refugee gardens no longer get the seed bonus twice, so they give fewer surplus seeds than before. You still get back at least what you planted.
-- Fertilizer and the Farmer perk now count towards the seeds from your own garden beds again. Better fertilizer gives more seeds, on top of getting back at least what you planted.
-- The extra higher quality seeds from silver and gold fertilizer are back to the normal game amount. They were being boosted as well.
-- Player Gardens Break Even now returns exactly what you planted when silver or gold fertilizer is used. It no longer gives the extra higher quality seeds.
 
 ## 1.4.0 | 2 October 2026
 

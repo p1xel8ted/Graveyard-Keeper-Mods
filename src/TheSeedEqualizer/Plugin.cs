@@ -26,6 +26,11 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> AddWasteToZombieVineyards { get; private set; }
     internal static ConfigEntry<bool> AddWasteToRefugeeGardens { get; private set; }
     internal static ConfigEntry<bool> BreakEvenPlayerGardens { get; private set; }
+    internal static ConfigEntry<bool> CustomSeedReturn { get; private set; }
+    internal static ConfigEntry<int> SeedReturnNoFertilizer { get; private set; }
+    internal static ConfigEntry<int> SeedReturnPeat { get; private set; }
+    internal static ConfigEntry<int> SeedReturnQuality1 { get; private set; }
+    internal static ConfigEntry<int> SeedReturnQuality2 { get; private set; }
     internal static ConfigEntry<bool> BreakEvenZombieGardens { get; private set; }
     internal static ConfigEntry<bool> BreakEvenZombieVineyards { get; private set; }
     internal static ConfigEntry<bool> BreakEvenRefugeeGardens { get; private set; }
@@ -58,6 +63,11 @@ public class Plugin : BaseUnityPlugin
         BreakEvenZombieVineyards.SettingChanged  += OnSeedSettingChanged;
         BreakEvenRefugeeGardens.SettingChanged   += OnSeedSettingChanged;
         BoostPotentialSeedOutput.SettingChanged  += OnSeedSettingChanged;
+        CustomSeedReturn.SettingChanged          += OnSeedSettingChanged;
+        SeedReturnNoFertilizer.SettingChanged    += OnSeedSettingChanged;
+        SeedReturnPeat.SettingChanged            += OnSeedSettingChanged;
+        SeedReturnQuality1.SettingChanged        += OnSeedSettingChanged;
+        SeedReturnQuality2.SettingChanged        += OnSeedSettingChanged;
     }
 
     private static void OnSeedSettingChanged(object sender, EventArgs e) => Helpers.Reconcile();
@@ -70,6 +80,11 @@ public class Plugin : BaseUnityPlugin
 
         ModifyPlayerGardens = LocalizedConfig.Bind(Config, PlayerGardensSection, "Modify Player Gardens", true, "modify_player_gardens", order: 100);
         BreakEvenPlayerGardens = LocalizedConfig.Bind(Config, PlayerGardensSection, "Player Gardens Break Even", false, "break_even_player_gardens", order: 99);
+        CustomSeedReturn = LocalizedConfig.Bind(Config, PlayerGardensSection, "Custom Seed Return", false, "custom_seed_return", order: 98);
+        SeedReturnNoFertilizer = LocalizedConfig.Bind(Config, PlayerGardensSection, "Seed Return No Fertilizer", 75, "seed_return_no_fertilizer", new AcceptableValueRange<int>(0, 300), order: 97);
+        SeedReturnPeat = LocalizedConfig.Bind(Config, PlayerGardensSection, "Seed Return Peat", 100, "seed_return_peat", new AcceptableValueRange<int>(0, 300), order: 96);
+        SeedReturnQuality1 = LocalizedConfig.Bind(Config, PlayerGardensSection, "Seed Return Quality Fertilizer I", 125, "seed_return_quality_1", new AcceptableValueRange<int>(0, 300), order: 95);
+        SeedReturnQuality2 = LocalizedConfig.Bind(Config, PlayerGardensSection, "Seed Return Quality Fertilizer II", 150, "seed_return_quality_2", new AcceptableValueRange<int>(0, 300), order: 94);
 
         ModifyZombieGardens = LocalizedConfig.Bind(Config, ZombieGardensSection, "Modify Zombie Gardens", true, "modify_zombie_gardens", order: 100);
         BreakEvenZombieGardens = LocalizedConfig.Bind(Config, ZombieGardensSection, "Zombie Gardens Break Even", false, "break_even_zombie_gardens", order: 99);

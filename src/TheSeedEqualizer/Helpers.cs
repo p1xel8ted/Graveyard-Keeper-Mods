@@ -65,8 +65,30 @@ public static class Helpers
         }
     }
 
+    // Seeds to give back for each fertilizer. The bed's grow_qual is 1 for peat, 2 and 3 for quality fertilizer I and II.
+    private static string CustomReturnFormula(float planted)
+    {
+        int Seeds(int percent)
+        {
+            return (int) Math.Round(planted * percent / 100f, MidpointRounding.AwayFromZero);
+        }
+
+        var none = Seeds(Plugin.SeedReturnNoFertilizer.Value);
+        var peat = Seeds(Plugin.SeedReturnPeat.Value);
+        var quality1 = Seeds(Plugin.SeedReturnQuality1.Value);
+        var quality2 = Seeds(Plugin.SeedReturnQuality2.Value);
+        const string fertilizer = "WGOpar(\"grow_qual\")";
+        return $"Ifn({fertilizer}<1)*{none}+Ifn({fertilizer}>=1)*Ifn({fertilizer}<2)*{peat}+Ifn({fertilizer}>=2)*Ifn({fertilizer}<3)*{quality1}+Ifn({fertilizer}>=3)*{quality2}";
+    }
+
     private static void ModifyOutput(ObjectDefinition obj, bool breakEven)
     {
+        var customReturn = Plugin.CustomSeedReturn.Value;
+        if (customReturn)
+        {
+            breakEven = false;
+        }
+
         var seedOutputs = obj.drop_items.Where(a => a.id.Contains("seed")).ToList();
         if (Plugin.DebugEnabled)
         {
@@ -140,7 +162,13 @@ public static class Helpers
                 Log($"[ModifyOutput/Obj] '{output.id}' before - min='{output.min_value?._expression}', max='{output.max_value?._expression}'");
             }
             var planted = minValue.ToString(CultureInfo.InvariantCulture);
-            if (breakEven)
+            if (customReturn)
+            {
+                var formula = CustomReturnFormula(minValue);
+                output.min_value = SmartExpression.ParseExpression(formula);
+                output.max_value = SmartExpression.ParseExpression(formula);
+            }
+            else if (breakEven)
             {
                 output.min_value = SmartExpression.ParseExpression(planted);
                 output.max_value = SmartExpression.ParseExpression(planted);
@@ -155,7 +183,7 @@ public static class Helpers
 
             if (Plugin.DebugEnabled)
             {
-                Log($"[ModifyOutput/Obj] '{output.id}' after - min='{output.min_value._expression}', max='{output.max_value._expression}' (breakEven={breakEven}, boostPotential={Plugin.BoostPotentialSeedOutput.Value})");
+                Log($"[ModifyOutput/Obj] '{output.id}' after - min='{output.min_value._expression}', max='{output.max_value._expression}' (customReturn={customReturn}, breakEven={breakEven}, boostPotential={Plugin.BoostPotentialSeedOutput.Value})");
             }
         }
     }
@@ -299,7 +327,7 @@ public static class Helpers
 
         if (Plugin.DebugEnabled)
         {
-            Log($"[Apply] config snapshot - playerGardens={Plugin.ModifyPlayerGardens.Value}, zombieGardens={Plugin.ModifyZombieGardens.Value}, zombieVineyards={Plugin.ModifyZombieVineyards.Value}, refugeeGardens={Plugin.ModifyRefugeeGardens.Value}, wasteToZGardens={Plugin.AddWasteToZombieGardens.Value}, wasteToZVineyards={Plugin.AddWasteToZombieVineyards.Value}, wasteToRefugee={Plugin.AddWasteToRefugeeGardens.Value}, breakEven(player/zGarden/zVineyard/refugee)={Plugin.BreakEvenPlayerGardens.Value}/{Plugin.BreakEvenZombieGardens.Value}/{Plugin.BreakEvenZombieVineyards.Value}/{Plugin.BreakEvenRefugeeGardens.Value}, boostSeed={Plugin.BoostPotentialSeedOutput.Value}, rainGrowth={Plugin.BoostGrowSpeedWhenRaining.Value}");
+            Log($"[Apply] config snapshot - playerGardens={Plugin.ModifyPlayerGardens.Value}, zombieGardens={Plugin.ModifyZombieGardens.Value}, zombieVineyards={Plugin.ModifyZombieVineyards.Value}, refugeeGardens={Plugin.ModifyRefugeeGardens.Value}, wasteToZGardens={Plugin.AddWasteToZombieGardens.Value}, wasteToZVineyards={Plugin.AddWasteToZombieVineyards.Value}, wasteToRefugee={Plugin.AddWasteToRefugeeGardens.Value}, breakEven(player/zGarden/zVineyard/refugee)={Plugin.BreakEvenPlayerGardens.Value}/{Plugin.BreakEvenZombieGardens.Value}/{Plugin.BreakEvenZombieVineyards.Value}/{Plugin.BreakEvenRefugeeGardens.Value}, boostSeed={Plugin.BoostPotentialSeedOutput.Value}, customReturn={Plugin.CustomSeedReturn.Value} ({Plugin.SeedReturnNoFertilizer.Value}/{Plugin.SeedReturnPeat.Value}/{Plugin.SeedReturnQuality1.Value}/{Plugin.SeedReturnQuality2.Value}), rainGrowth={Plugin.BoostGrowSpeedWhenRaining.Value}");
         }
 
         var playerGardenCandidates = GameBalance.me.objs_data
